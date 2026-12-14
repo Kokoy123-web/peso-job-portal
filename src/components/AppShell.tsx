@@ -93,7 +93,7 @@ export function Brand({ light = false, compact = false }: { light?: boolean; com
 function VerificationChip({ status }: { status: string }) {
   if (status === "verified")
     return (
-      <span className="badge bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200">
+      <span className="badge bg-gold-50 text-gold-700 ring-1 ring-gold-200">
         <BadgeCheck className="h-3.5 w-3.5" /> PESO Verified
       </span>
     );
@@ -115,6 +115,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <div className="min-h-screen bg-slate-50">
+      {/* Desktop sidebar */}
       <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-slate-200 bg-white print:hidden lg:flex">
         <div className="flex h-16 items-center border-b border-slate-100 px-5">
           <Brand />
@@ -162,6 +163,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </aside>
 
       <div className="print:pl-0 lg:pl-64">
+        {/* Top bar */}
         <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur print:hidden sm:px-6">
           <div className="flex items-center gap-3">
             <button
@@ -235,6 +237,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <main className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:py-8">{children}</main>
       </div>
 
+      {/* Mobile drawer */}
       {mobileNav && (
         <div className="fixed inset-0 z-40 lg:hidden">
           <div className="absolute inset-0 bg-slate-900/50" onClick={() => setMobileNav(false)} />
