@@ -185,6 +185,7 @@ export default function SignIn() {
 
         <div className="flex flex-1 items-center justify-center py-6 sm:py-10">
           <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl shadow-black/40 lg:grid-cols-[0.85fr_1fr]">
+            {/* Brand panel */}
             <div className="brand-texture relative hidden flex-col items-center justify-center px-9 py-12 text-center text-white lg:flex">
               <div className="brand-pattern absolute inset-0 opacity-60" />
               <div className="relative">
@@ -206,6 +207,7 @@ export default function SignIn() {
               </div>
             </div>
 
+            {/* Form panel */}
             <div className="p-6 sm:p-9">
               <div className="grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1">
                 <button
@@ -247,6 +249,7 @@ export default function SignIn() {
                   : "Register as a job seeker or a local employer"}
               </p>
 
+              {/* Role picker */}
               <div className="mt-5 grid grid-cols-3 gap-2">
                 {ROLES.map((r) => {
                   const Icon = ROLE_ICON[r.value];
@@ -531,7 +534,7 @@ export default function SignIn() {
                       </div>
                       <div>
                         <label className="mb-1.5 block text-xs font-semibold text-navy-950">Official contact number *</label>
-                        <input value={reg.contactNumber} onChange={(e) => setR("contactNumber", e.target.value)} placeholder="09xx xxx xxxx or (044) ..." className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-navy-600 focus:ring-4 focus:ring-navy-600/10" />
+                        <input value={reg.contactNumber} onChange={(e) => setR("contactNumber", e.target.value)} placeholder="09xx xxx xxxx or (085) ..." className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-navy-600 focus:ring-4 focus:ring-navy-600/10" />
                       </div>
                       <div className="grid gap-3 sm:grid-cols-2">
                         <div>
@@ -543,7 +546,7 @@ export default function SignIn() {
                         </div>
                         <div>
                           <label className="mb-1.5 block text-xs font-semibold text-navy-950">Exact street / address *</label>
-                          <input value={reg.streetAddress} onChange={(e) => setR("streetAddress", e.target.value)} placeholder="Gapan-Olongapo Road, Tabon" className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-navy-600 focus:ring-4 focus:ring-navy-600/10" />
+                          <input value={reg.streetAddress} onChange={(e) => setR("streetAddress", e.target.value)} placeholder="Bunawan-Veruela Road, Poblacion" className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm outline-none focus:border-navy-600 focus:ring-4 focus:ring-navy-600/10" />
                         </div>
                       </div>
                     </>
