@@ -36,7 +36,7 @@ export default function AdminAnnouncements() {
               <span
                 className={
                   a.type === "job_fair"
-                    ? "badge bg-emerald-50 text-emerald-700"
+                    ? "badge bg-gold-50 text-gold-700"
                     : a.type === "training"
                       ? "badge bg-navy-50 text-navy-700"
                       : "badge bg-amber-50 text-amber-800"
