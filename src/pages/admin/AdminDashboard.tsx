@@ -29,11 +29,13 @@ export default function AdminDashboard() {
     ? db.feedback.reduce((n, f) => n + f.rating, 0) / db.feedback.length
     : 0;
 
+  // Top in-demand skills across open vacancies
   const skillCounts = new Map<string, number>();
   openJobs.forEach((j) => j.requiredSkills.forEach((s) => skillCounts.set(s, (skillCounts.get(s) ?? 0) + 1)));
   const topSkills = [...skillCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
   const maxSkill = topSkills[0]?.[1] ?? 1;
 
+  // Hires per barangay
   const hiresByBarangay = new Map<string, number>();
   hired.forEach((a) => {
     const user = db.users.find((u) => u.id === a.seekerId);
@@ -41,6 +43,7 @@ export default function AdminDashboard() {
   });
   const barangayRows = [...hiresByBarangay.entries()].sort((a, b) => b[1] - a[1]);
 
+  // Applications by status
   const byStatus = db.applications.reduce<Record<string, number>>((acc, a) => {
     acc[a.status] = (acc[a.status] ?? 0) + 1;
     return acc;
@@ -107,7 +110,7 @@ export default function AdminDashboard() {
         <StatCard label="Registered job seekers" value={seekers.length} hint="All barangays" icon={Users} />
         <StatCard label="Active vacancies" value={openJobs.length} hint={`${db.jobs.length} total posts`} icon={Briefcase} tone="navy" />
         <StatCard label="Employers verified" value={employers.filter((e) => e.verificationStatus === "verified").length} hint={`${pending.length} pending review`} icon={Building2} tone="amber" />
-        <StatCard label="Residents hired" value={hired.length} hint="Confirmed placements" icon={UserCheck} tone="emerald" />
+        <StatCard label="Residents hired" value={hired.length} hint="Confirmed placements" icon={UserCheck} tone="gold" />
       </div>
 
       <div className="grid gap-3 sm:grid-cols-2">
@@ -146,7 +149,7 @@ export default function AdminDashboard() {
               <h3 className="text-sm font-bold text-navy-900">Top in-demand skills</h3>
               <p className="text-xs text-slate-500">Required skills across open vacancies</p>
             </div>
-            <TrendingUp className="h-4 w-4 text-emerald-500" />
+            <TrendingUp className="h-4 w-4 text-gold-500" />
           </div>
           <div className="mt-4 space-y-2.5">
             {topSkills.map(([skill, count]) => (
@@ -172,7 +175,7 @@ export default function AdminDashboard() {
               </div>
             ))}
           </div>
-          <div className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-900">
+          <div className="mt-4 rounded-xl bg-gold-50 p-3 text-xs text-gold-900">
             <p className="flex items-center gap-1.5 font-bold"><BadgeCheck className="h-4 w-4" /> Placement rate</p>
             <p className="mt-1">
               {db.applications.length
@@ -192,7 +195,7 @@ export default function AdminDashboard() {
               <div key={brgy} className="flex items-center gap-2 text-xs">
                 <MapPin className="h-3.5 w-3.5 text-slate-400" />
                 <span className="flex-1 text-slate-600">{brgy}</span>
-                <span className="font-bold text-emerald-700">{count} hired</span>
+                <span className="font-bold text-gold-700">{count} hired</span>
               </div>
             ))}
             {barangayRows.length === 0 && <p className="text-xs text-slate-500">No hires recorded yet.</p>}
@@ -213,7 +216,7 @@ export default function AdminDashboard() {
                     <p className="truncate text-xs font-semibold text-navy-900">{j.title}</p>
                     <p className="truncate text-[11px] text-slate-500">{emp?.companyName} · {formatDate(j.createdAt)}</p>
                   </div>
-                  <span className={j.status === "open" ? "badge bg-emerald-50 text-emerald-700" : "badge bg-slate-100 text-slate-500"}>
+                  <span className={j.status === "open" ? "badge bg-gold-50 text-gold-700" : "badge bg-slate-100 text-slate-500"}>
                     {j.status}
                   </span>
                 </div>
