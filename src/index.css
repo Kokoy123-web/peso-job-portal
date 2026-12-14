@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-50: #eef2ff;
+  --color-navy-100: #e0e7ff;
+  --color-navy-200: #c7d2fe;
+  --color-navy-300: #a5b8f5;
+  --color-navy-400: #7d97e8;
+  --color-navy-500: #3b5bdb;
+  --color-navy-600: #2d4bb8;
+  --color-navy-700: #1e3a8a;
+  --color-navy-800: #172e6d;
+  --color-navy-900: #0f2050;
+  --color-navy-950: #0b1836;
+  --color-gold-50: #fefce8;
+  --color-gold-100: #fef9c3;
+  --color-gold-200: #fef08a;
+  --color-gold-300: #fde047;
+  --color-gold-400: #facc15;
+  --color-gold-500: #eab308;
+  --color-gold-600: #ca8a04;
+  --color-gold-700: #a16207;
+  --color-gold-800: #854d0e;
+  --color-gold-900: #713f12;
+  --color-gold-950: #422006;
+  --color-brand: #1e3a8a;
+  --color-brand-soft: #f8fafc;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-slate-50 text-slate-700 antialiased;
+  font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Grid items default to min-width:auto, which lets long nowrap text
+   (job titles, employers) push a column wider than the screen. */
+.grid > * {
+  min-width: 0;
+}
+
+/* Thin, quiet scrollbars for dashboards */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.card {
+  @apply rounded-2xl border border-slate-200 bg-white shadow-sm;
+}
+
+.card-pad {
+  @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6;
+}
+
+.label {
+  @apply mb-1.5 block text-xs font-semibold tracking-wide text-slate-600 uppercase;
+}
+
+.input {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder-slate-400 outline-none transition focus:border-navy-500 focus:ring-4 focus:ring-navy-500/10;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus:outline-none focus-visible:ring-4 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-primary {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-700 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-800 focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-500/25 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-gold {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-gold-500 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-gold-600 focus:outline-none focus-visible:ring-4 focus-visible:ring-gold-500/25 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-ghost {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-slate-400/20 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.btn-soft {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-50 px-4 py-2.5 text-sm font-semibold text-navy-700 transition hover:bg-navy-100 focus:outline-none focus-visible:ring-4 focus-visible:ring-navy-500/20 disabled:cursor-not-allowed disabled:opacity-60;
+}
+
+.badge {
+  @apply inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+}
+
+.font-display {
+  font-family: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Deep navy field used by the public landing page and auth screens */
+.brand-texture {
+  background-color: #0b1836;
+  background-image:
+    radial-gradient(70% 90% at 88% 8%, rgba(59, 91, 219, 0.45) 0%, rgba(11, 24, 54, 0) 62%),
+    radial-gradient(55% 70% at 6% 96%, rgba(0, 0, 0, 0.45) 0%, rgba(11, 24, 54, 0) 60%),
+    linear-gradient(140deg, #1c3a86 0%, #0f2050 46%, #0b1836 100%);
+}
+
+/* Faint blueprint pattern on the hero and auth panels */
+.brand-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='0.08' stroke-width='1.2'%3E%3Cpath d='M0 60h240M0 120h240M0 180h240M60 0v240M120 0v240M180 0v240'/%3E%3Ccircle cx='120' cy='120' r='46'/%3E%3Ccircle cx='120' cy='120' r='78'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 240px 240px;
+}
+
+.seal-shadow {
+  filter: drop-shadow(0 8px 20px rgba(8, 24, 54, 0.35));
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* ---------------- Print-ready resume (A4) ---------------- */
+.resume-sheet {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 18mm 16mm;
+  background: #fff;
+  color: #1f2937;
+  box-sizing: border-box;
+  margin: 0 auto;
+  box-shadow: 0 10px 40px rgba(15, 32, 80, 0.15);
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  .no-print,
+  .no-print * {
+    display: none !important;
+  }
+  .print-area {
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .print-shell {
+    max-width: none !important;
+    overflow: visible !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .resume-sheet {
+    width: auto;
+    min-height: 0;
+    padding: 0;
+    box-shadow: none;
+    margin: 0;
+  }
+  .resume-sheet section {
+    break-inside: avoid;
+  }
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+}
