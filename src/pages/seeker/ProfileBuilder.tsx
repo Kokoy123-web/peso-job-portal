@@ -119,20 +119,21 @@ export default function ProfileBuilder() {
             <button onClick={() => setShowPreview((v) => !v)} className="btn-ghost lg:hidden">
               <Eye className="h-4 w-4" /> Preview
             </button>
-            <Link to="/seeker/resume" className="btn-emerald">
+            <Link to="/seeker/resume" className="btn-gold">
               <Printer className="h-4 w-4" /> Print resume
             </Link>
           </>
         }
       />
 
+      {/* Progress */}
       <div className="card-pad mb-5">
         <div className="mb-3 flex items-center justify-between">
           <p className="text-xs font-semibold text-slate-500">Profile strength</p>
-          <p className="text-xs font-bold text-emerald-600">{completeness}%</p>
+          <p className="text-xs font-bold text-gold-600">{completeness}%</p>
         </div>
         <div className="h-2 overflow-hidden rounded-full bg-slate-100">
-          <div className="h-full rounded-full bg-emerald-500 transition-all" style={{ width: `${completeness}%` }} />
+          <div className="h-full rounded-full bg-gold-500 transition-all" style={{ width: `${completeness}%` }} />
         </div>
         <div className="mt-4 flex gap-1 overflow-x-auto">
           {STEPS.map((s) => (
@@ -144,7 +145,7 @@ export default function ProfileBuilder() {
                 step === s.id
                   ? "bg-navy-700 text-white"
                   : step > s.id
-                    ? "bg-emerald-50 text-emerald-700"
+                    ? "bg-gold-50 text-gold-700"
                     : "bg-slate-50 text-slate-500 hover:bg-slate-100",
               )}
             >
@@ -345,7 +346,7 @@ export default function ProfileBuilder() {
                         className={cn(
                           "rounded-full border px-2.5 py-1 text-[11px] font-semibold transition",
                           active
-                            ? "border-emerald-500 bg-emerald-50 text-emerald-700"
+                            ? "border-gold-500 bg-gold-50 text-gold-700"
                             : "border-slate-200 bg-white text-slate-600 hover:border-slate-300",
                         )}
                       >
@@ -459,7 +460,7 @@ export default function ProfileBuilder() {
                     </div>
                   ))}
                 </div>
-                <div className="mt-4 rounded-xl bg-emerald-50 p-3 text-xs text-emerald-900">
+                <div className="mt-4 rounded-xl bg-gold-50 p-3 text-xs text-gold-900">
                   <p className="flex items-center gap-1.5 font-bold">
                     <Sparkles className="h-4 w-4" /> Ranking tip
                   </p>
@@ -488,7 +489,7 @@ export default function ProfileBuilder() {
                     Save & continue <ArrowRight className="h-4 w-4" />
                   </button>
                 ) : (
-                  <Link to="/seeker/resume" className="btn-emerald text-xs">
+                  <Link to="/seeker/resume" className="btn-gold text-xs">
                     <Printer className="h-4 w-4" /> Finish & print
                   </Link>
                 )}
@@ -497,6 +498,7 @@ export default function ProfileBuilder() {
           </div>
         </div>
 
+        {/* Live preview */}
         <div className={cn("lg:col-span-5", !showPreview && "hidden lg:block")}>
           <div className="sticky top-20">
             <div className="mb-2 flex items-center justify-between">
