@@ -185,7 +185,6 @@ export default function SignIn() {
 
         <div className="flex flex-1 items-center justify-center py-6 sm:py-10">
           <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl bg-white shadow-2xl shadow-black/40 lg:grid-cols-[0.85fr_1fr]">
-            {/* Brand panel */}
             <div className="brand-texture relative hidden flex-col items-center justify-center px-9 py-12 text-center text-white lg:flex">
               <div className="brand-pattern absolute inset-0 opacity-60" />
               <div className="relative">
@@ -207,7 +206,6 @@ export default function SignIn() {
               </div>
             </div>
 
-            {/* Form panel */}
             <div className="p-6 sm:p-9">
               <div className="grid grid-cols-2 gap-1 rounded-full bg-slate-100 p-1">
                 <button
@@ -249,7 +247,6 @@ export default function SignIn() {
                   : "Register as a job seeker or a local employer"}
               </p>
 
-              {/* Role picker */}
               <div className="mt-5 grid grid-cols-3 gap-2">
                 {ROLES.map((r) => {
                   const Icon = ROLE_ICON[r.value];
@@ -496,7 +493,7 @@ export default function SignIn() {
                   {role === "employer" && (
                     <>
                       <div className="rounded-xl bg-sky-50 px-3 py-2 text-xs text-sky-700 ring-1 ring-sky-200">
-                        Note: After creating your account, please upload your San Isidro Mayor's/Business Permit or DTI/SEC registration in your dashboard for PESO verification before posting job vacancies.
+                        Note: After creating your account, please upload your Bunawan Mayor's/Business Permit or DTI/SEC registration in your dashboard for PESO verification before posting job vacancies.
                       </div>
                       <div>
                         <label className="mb-1.5 block text-xs font-semibold text-navy-950">Company / business name *</label>
@@ -561,7 +558,7 @@ export default function SignIn() {
                   <label className="flex items-start gap-2 text-xs text-slate-600">
                     <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5" />
                     <span>
-                      I hereby certify that the information provided is true and correct, and I consent to the collection and processing of my personal/business data by PESO San Isidro, Nueva Ecija in accordance with the Data Privacy Act of 2012 (RA 10173).
+                      I hereby certify that the information provided is true and correct, and I consent to the collection and processing of my personal/business data by PESO Bunawan, Agusan del Sur in accordance with the Data Privacy Act of 2012 (RA 10173).
                     </span>
                   </label>
 
