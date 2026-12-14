@@ -5,7 +5,7 @@ import { useStore } from "../lib/store";
 import { formatDate } from "../lib/store";
 
 const TYPE_META = {
-  job_fair: { label: "Job Fair", icon: Briefcase, cls: "bg-emerald-50 text-emerald-700 ring-emerald-200" },
+  job_fair: { label: "Job Fair", icon: Briefcase, cls: "bg-gold-50 text-gold-700 ring-gold-200" },
   training: { label: "Training", icon: GraduationCap, cls: "bg-navy-50 text-navy-700 ring-navy-200" },
   advisory: { label: "Advisory", icon: Megaphone, cls: "bg-amber-50 text-amber-800 ring-amber-200" },
 } as const;
@@ -27,7 +27,7 @@ export default function Announcements() {
 
       <div className="bg-blue-950">
         <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-          <p className="text-xs font-bold tracking-[0.18em] text-emerald-300 uppercase">PESO bulletin board</p>
+          <p className="text-xs font-bold tracking-[0.18em] text-gold-300 uppercase">PESO bulletin board</p>
           <h1 className="mt-2 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
             Job fairs, TESDA trainings, and advisories
           </h1>
@@ -51,7 +51,7 @@ export default function Announcements() {
                   {past ? (
                     <span className="badge bg-slate-100 text-slate-500">Past event</span>
                   ) : (
-                    <span className="badge bg-emerald-50 text-emerald-700">Upcoming</span>
+                    <span className="badge bg-gold-50 text-gold-700">Upcoming</span>
                   )}
                   <span className="ml-auto text-xs text-slate-400">Posted {formatDate(a.createdAt)}</span>
                 </div>
@@ -76,7 +76,7 @@ export default function Announcements() {
             Build and print a PESO-formatted resume in minutes. It is free for all residents.
           </p>
           <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
-            <Link to="/signin?role=job_seeker" className="btn-emerald">Build my resume</Link>
+            <Link to="/signin?role=job_seeker" className="btn-gold">Build my resume</Link>
             <Link to="/jobs" className="btn border border-white/20 bg-white/5 text-white hover:bg-white/10">
               Browse jobs
             </Link>
