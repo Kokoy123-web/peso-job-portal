@@ -55,12 +55,13 @@ export default function SeekerDashboard() {
 
   return (
     <div className="space-y-6">
+      {/* Welcome banner */}
       <section className="relative overflow-hidden rounded-2xl bg-blue-950 p-5 text-white sm:p-6">
         <div className="absolute inset-0 bg-[radial-gradient(120%_120%_at_85%_0%,#1e3a8a_0%,#0f2050_60%,#0b1836_100%)]" />
         <div className="hero-grid absolute inset-0 opacity-60" />
         <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <p className="text-xs font-semibold tracking-wide text-emerald-300 uppercase">
+            <p className="text-xs font-semibold tracking-wide text-gold-300 uppercase">
               Kumusta, {currentUser.name.split(" ")[0]}!
             </p>
             <h2 className="mt-1 text-xl font-extrabold tracking-tight sm:text-2xl">
@@ -71,12 +72,12 @@ export default function SeekerDashboard() {
                 <MapPin className="h-3.5 w-3.5" /> Brgy. {currentUser.barangay}, Bunawan
               </span>
               <span className="inline-flex items-center gap-1">
-                <BadgeCheck className="h-3.5 w-3.5 text-emerald-300" /> {skills.length} skills on profile
+                <BadgeCheck className="h-3.5 w-3.5 text-gold-300" /> {skills.length} skills on profile
               </span>
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Link to="/seeker/jobs" className="btn-emerald">
+            <Link to="/seeker/jobs" className="btn-gold">
               <Sparkles className="h-4 w-4" /> Find matched jobs
             </Link>
             <Link to="/seeker/resume" className="btn border border-white/20 bg-white/5 text-white hover:bg-white/10">
@@ -107,7 +108,7 @@ export default function SeekerDashboard() {
           value={`${completeness}%`}
           hint={completeness < 100 ? "Complete it to rank higher" : "Fully complete"}
           icon={TrendingUp}
-          tone="emerald"
+          tone="gold"
         />
       </div>
 
