@@ -109,12 +109,12 @@ export default function PublicJobs() {
 
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {!currentUser && (
-          <div className="mb-5 flex flex-col items-start justify-between gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 sm:flex-row sm:items-center">
-            <p className="text-sm text-emerald-900">
+          <div className="mb-5 flex flex-col items-start justify-between gap-3 rounded-2xl border border-gold-200 bg-gold-50 p-4 sm:flex-row sm:items-center">
+            <p className="text-sm text-gold-900">
               <span className="font-bold">See your skills match.</span> Create a free PESO profile to
               compare your skills with every vacancy and apply in one click.
             </p>
-            <Link to="/signin?mode=register&role=job_seeker" className="btn-emerald shrink-0 text-xs">
+            <Link to="/signin?mode=register&role=job_seeker" className="btn-gold shrink-0 text-xs">
               Create profile <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -154,7 +154,7 @@ export default function PublicJobs() {
                   application status.
                 </p>
                 <div className="mt-4 flex flex-col justify-center gap-2 sm:flex-row">
-                  <Link to="/signin?role=job_seeker" className="btn-emerald">Sign in as job seeker</Link>
+                  <Link to="/signin?role=job_seeker" className="btn-gold">Sign in as job seeker</Link>
                   <Link to="/signin?mode=register&role=job_seeker" className="btn border border-white/20 bg-white/5 text-white hover:bg-white/10">
                     Register free
                   </Link>
