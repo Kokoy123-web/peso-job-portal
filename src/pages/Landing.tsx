@@ -49,6 +49,7 @@ export default function Landing() {
 
   return (
     <div className="min-h-screen bg-white">
+      {/* ---------- Top navigation ---------- */}
       <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
           <Link to="/" className="flex min-w-0 items-center gap-2.5">
@@ -127,6 +128,7 @@ export default function Landing() {
         )}
       </header>
 
+      {/* ---------- Hero ---------- */}
       <section className="brand-texture relative overflow-hidden text-white">
         <div className="brand-pattern absolute inset-0 opacity-80" />
         <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:items-center lg:gap-10 lg:px-8 lg:py-16">
@@ -164,6 +166,7 @@ export default function Landing() {
               Empowering Communities Through Local Employment
             </p>
 
+            {/* Hero job search */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -215,12 +218,13 @@ export default function Landing() {
             </div>
           </div>
 
+          {/* News / advisories card */}
           <div className="relative lg:col-span-5">
             <div className="relative overflow-hidden rounded-3xl bg-white shadow-2xl shadow-black/40">
               <div className="flex items-center gap-1.5 border-b border-slate-100 px-4 py-2.5">
                 <span className="h-2.5 w-2.5 rounded-full bg-rose-400" />
                 <span className="h-2.5 w-2.5 rounded-full bg-amber-400" />
-                <span className="h-2.5 w-2.5 rounded-full bg-emerald-400" />
+                <span className="h-2.5 w-2.5 rounded-full bg-gold-400" />
                 <span className="ml-2 inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-500">
                   <Newspaper className="h-3.5 w-3.5" /> PESO News &amp; Advisories
                 </span>
@@ -315,6 +319,7 @@ export default function Landing() {
           </div>
         </div>
 
+        {/* Stats strip */}
         <div className="relative border-t border-white/10 bg-black/15">
           <div className="mx-auto grid max-w-7xl grid-cols-2 divide-white/10 px-4 sm:px-6 lg:grid-cols-4 lg:divide-x lg:px-8">
             {[
@@ -334,6 +339,7 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ---------- How it works ---------- */}
       <section id="how-it-works" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-bold tracking-[0.18em] text-navy-600 uppercase">Three steps</p>
@@ -381,6 +387,7 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ---------- Role cards ---------- */}
       <section className="border-y border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
@@ -437,6 +444,7 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ---------- Featured jobs ---------- */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -492,6 +500,7 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ---------- Advisories ---------- */}
       <section className="border-t border-slate-200 bg-slate-50">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-12">
@@ -543,6 +552,7 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ---------- Employer CTA ---------- */}
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="brand-texture relative overflow-hidden rounded-3xl px-6 py-10 text-white sm:px-10 lg:px-14 lg:py-14">
           <div className="brand-pattern absolute inset-0 opacity-60" />
@@ -600,6 +610,7 @@ export default function Landing() {
         </div>
       </section>
 
+      {/* ---------- Footer ---------- */}
       <footer className="border-t border-slate-200 bg-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-4">
