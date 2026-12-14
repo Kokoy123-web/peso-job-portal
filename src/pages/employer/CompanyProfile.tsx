@@ -120,7 +120,7 @@ export default function CompanyProfile() {
             <p className="text-xs font-bold tracking-wide text-slate-500 uppercase">PESO verification</p>
             <div className="mt-2">
               {status === "verified" && (
-                <div className="rounded-xl bg-emerald-50 p-3 text-xs text-emerald-800">
+                <div className="rounded-xl bg-gold-50 p-3 text-xs text-gold-800">
                   <p className="flex items-center gap-1.5 text-sm font-bold"><BadgeCheck className="h-4 w-4" /> Verified employer</p>
                   <p className="mt-1">Your vacancies are live and visible to job seekers.</p>
                 </div>
